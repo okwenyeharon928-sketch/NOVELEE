@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<title>Tales of Twin Brothers | A Wuxia Novel</title>
+<style>
+:root{--ink:#211b16;--muted:#756b60;--paper:#f6f0e5;--card:#fffaf1;--red:#8d2e25;--gold:#b58a4b;--line:#e4d8c6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+header{background:linear-gradient(120deg,#17130f,#33251c 65%,#5b3025);color:#f8efdf;padding:26px 6vw 24px;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#d9bb88}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav button{background:none;border:0;color:#f8efdf;font:inherit;cursor:pointer;padding:8px 0;border-bottom:1px solid transparent}nav button.active,nav button:hover{border-color:var(--gold)}
+.hero{max-width:900px;margin:55px auto 35px;text-align:center}.eyebrow{color:#d7b77e;letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:16px 0 12px;font-weight:normal}.hanzi{font-size:22px;color:#d9bb88;letter-spacing:8px}.hero p{color:#e5d8c7;font-size:18px;line-height:1.7;max-width:680px;margin:20px auto}
+main{max-width:1040px;margin:0 auto;padding:38px 22px 80px}.section-title{font-size:30px;font-weight:normal;margin:0 0 8px}.sub{color:var(--muted);line-height:1.6;margin:0 0 25px}
+.panel{background:var(--card);border:1px solid var(--line);padding:25px;border-radius:5px;box-shadow:0 8px 24px #3a25100a}
+.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:stretch}.quote{background:#2c211a;color:#f4e8d6;padding:30px;display:flex;flex-direction:column;justify-content:center;min-height:240px}.quote p{font-size:24px;line-height:1.45;font-style:italic}.quote small{color:#d7b77e;letter-spacing:2px}
+.chapter-list{display:grid;gap:12px}.chapter{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 18px;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;color:var(--ink);font:inherit}.chapter:hover{border-color:var(--gold)}.chapter small{color:var(--muted);white-space:nowrap}
+button.primary{background:var(--red);color:white;border:0;padding:12px 18px;border-radius:3px;cursor:pointer;font:inherit}button.secondary{background:transparent;border:1px solid var(--line);padding:10px 14px;cursor:pointer;color:var(--ink);font:inherit}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);background:#fffdf8;font:16px Georgia;margin:7px 0 15px;color:var(--ink)}textarea{min-height:300px;line-height:1.65;resize:vertical}label{font:13px Arial,sans-serif;color:var(--muted);letter-spacing:.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{background:#f2e6d3;border-left:3px solid var(--gold);padding:13px 15px;color:#574536;line-height:1.55;margin:15px 0}
+.hidden{display:none!important}.reader{max-width:760px;margin:auto}.reader h2{text-align:center;font-size:34px;font-weight:normal}.reader .body{font-size:19px;line-height:1.95;white-space:pre-wrap}.reader .back{margin:0 0 20px}
+footer{text-align:center;padding:28px;color:#8d8173;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:700px){.feature{grid-template-columns:1fr}.hero{margin:38px auto 24px}main{padding-top:28px}.panel{padding:18px}.reader .body{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">An original wuxia novel</div><nav>
+  <button class="active" data-page="home">Home</button><button data-page="chapters">Read Chapters</button><button data-page="studio">Writer's Studio</button><button data-page="about">About</button>
+ </nav></div>
+ <section class="hero" id="hero"><div class="eyebrow">A tale of blood, loyalty and buried truths</div><h1>TALES OF<br>TWIN BROTHERS</h1><div class="hanzi">双 生 劫</div><p>In a world where the righteous hide their sins and the powerful rewrite history, two brothers walk separate roads toward the same truth.</p></section>
+</header>
+<main>
+<section id="home">
+ <div class="feature">
+  <div class="panel"><h2 class="section-title">The story begins</h2><p class="sub">The Great Liang Empire stands between the imperial court and a restless martial world. Old alliances are breaking, secrets are resurfacing, and a forgotten family name is stirring fear in places where nobody dares speak it.</p><p class="sub">Two brothers. Two different lives. One buried history that could bring an empire to its knees.</p><button class="primary" onclick="showPage('chapters')">Start reading</button></div>
+  <div class="quote"><small>FROM THE WORLD OF GREAT LIANG</small><p>“The most dangerous blade is not the one held by an enemy, but the one hidden behind a righteous smile.”</p><small>— TALES OF TWIN BROTHERS</small></div>
+ </div>
+ <h2 class="section-title" style="margin-top:42px">Latest chapters</h2><p class="sub">Follow the story as new chapters are released.</p><div id="latest" class="chapter-list"></div>
+</section>
+<section id="chapters" class="hidden"><h2 class="section-title">Read the novel</h2><p class="sub">Published chapters will appear here for everyone to read.</p><div id="allchapters" class="chapter-list"></div></section>
+<section id="reader" class="hidden reader"><button class="secondary back" onclick="showPage('chapters')">← All chapters</button><div class="eyebrow" style="text-align:center">Tales of Twin Brothers</div><h2 id="readTitle"></h2><div class="body" id="readBody"></div><div class="row" style="justify-content:space-between;margin-top:30px"><button class="secondary" id="prev">← Previous</button><button class="secondary" id="next">Next →</button></div></section>
+<section id="studio" class="hidden">
+ <h2 class="section-title">Writer's Studio</h2><p class="sub">Write chapters, save private drafts, and publish when you are ready.</p>
+ <div class="notice"><b>Prototype note:</b> Drafts and published chapters are currently saved in this browser only. To make chapters appear on a real public website for readers everywhere, this site still needs online hosting and a shared database. Do not treat this browser-only version as a secure private account.</div>
+ <div class="panel">
+  <label for="adminPass">WRITER ACCESS CODE (prototype only)</label><input id="adminPass" type="password" placeholder="Enter code: liangwriter">
+  <button class="primary" onclick="unlock()">Open writing studio</button>
+  <div id="editor" class="hidden" style="margin-top:25px">
+   <label for="chapterTitle">CHAPTER TITLE</label><input id="chapterTitle" placeholder="e.g. Chapter Two: The Silent Witness">
+   <label for="chapterText">CHAPTER TEXT</label><textarea id="chapterText" placeholder="Write your chapter here..."></textarea>
+   <div class="row"><button class="secondary" onclick="saveDraft()">Save draft</button><button class="primary" onclick="publishChapter()">Publish chapter</button><button class="secondary" onclick="clearEditor()">New chapter</button></div>
+   <h3 style="font-weight:normal;margin-top:30px">Your saved work</h3><div id="drafts" class="chapter-list"></div>
+   <div class="row" style="margin-top:20px"><button class="secondary" onclick="exportData()">Export backup</button><label class="secondary" style="cursor:pointer">Import backup<input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)"></label></div>
+  </div>
+ </div>
+</section>
+<section id="about" class="hidden"><h2 class="section-title">About the novel</h2><div class="panel"><p class="sub"> <b>Tales of Twin Brothers</b> is an original Chinese historical wuxia story set in the Great Liang Empire. It explores the tangled relationship between the imperial palace and the martial world: loyalty and ambition, reputation and truth, family and betrayal.</p><p class="sub">New chapters will be added as the author writes and revises the story.</p></div></section>
+</main>
+<footer>TALES OF TWIN BROTHERS · 双生劫<br><span>All rights reserved by the author.</span></footer>
+<script>
+const KEY='twinBrothersSite_v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"drafts":[],"published":[]}');
+let currentId=null;
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderLists()}
+function showPage(name){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(name).classList.remove('hidden');document.getElementById('hero').classList.toggle('hidden',name==='reader');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));window.scrollTo(0,0);if(name==='studio')renderLists()}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderLists(){const make=(items)=>items.length?items.slice().reverse().map(ch=>`<button class="chapter" onclick="readChapter('${ch.id}')"><span>${safe(ch.title)}</span><small>${new Date(ch.updated).toLocaleDateString()}</small></button>`).join(''):'<div class="notice">No chapters published yet. The first chapter will appear here when it is published.</div>';document.getElementById('latest').innerHTML=make(data.published.slice(-3));document.getElementById('allchapters').innerHTML=make(data.published);document.getElementById('drafts').innerHTML=data.drafts.length?data.drafts.slice().reverse().map(ch=>`<div class="chapter"><span>${safe(ch.title)}</span><span class="row"><button class="secondary" onclick="editDraft('${ch.id}')">Edit</button><button class="secondary" onclick="deleteDraft('${ch.id}')">Delete</button></span></div>`).join(''):'<p class="sub">No drafts saved yet.</p>'}
+function readChapter(id){let ch=data.published.find(x=>x.id===id);if(!ch)return;document.getElementById('readTitle').textContent=ch.title;document.getElementById('readBody').textContent=ch.text;showPage('reader');let i=data.published.findIndex(x=>x.id===id);document.getElementById('prev').disabled=i<=0;document.getElementById('next').disabled=i>=data.published.length-1;document.getElementById('prev').onclick=()=>readChapter(data.published[i-1].id);document.getElementById('next').onclick=()=>readChapter(data.published[i+1].id)}
+function unlock(){if(document.getElementById('adminPass').value!=='liangwriter'){alert('That access code is incorrect.');return}document.getElementById('editor').classList.remove('hidden')}
+function clearEditor(){currentId=null;document.getElementById('chapterTitle').value='';document.getElementById('chapterText').value=''}
+function saveDraft(){let title=document.getElementById('chapterTitle').value.trim(),text=document.getElementById('chapterText').value.trim();if(!title||!text){alert('Add a title and chapter text first.');return}let item={id:currentId||String(Date.now()),title,text,updated:Date.now()};let i=data.drafts.findIndex(x=>x.id===item.id);if(i>=0)data.drafts[i]=item;else data.drafts.push(item);currentId=item.id;persist();alert('Draft saved in this browser.')}
+function editDraft(id){let ch=data.drafts.find(x=>x.id===id);if(!ch)return;currentId=id;document.getElementById('chapterTitle').value=ch.title;document.getElementById('chapterText').value=ch.text;window.scrollTo(0,0)}
+function deleteDraft(id){if(confirm('Delete this draft?')){data.drafts=data.drafts.filter(x=>x.id!==id);persist()}}
+function publishChapter(){let title=document.getElementById('chapterTitle').value.trim(),text=document.getElementById('chapterText').value.trim();if(!title||!text){alert('Add a title and chapter text first.');return}if(!confirm('Publish this chapter in this browser version?'))return;data.published.push({id:String(Date.now()),title,text,updated:Date.now()});data.drafts=data.drafts.filter(x=>x.id!==currentId);persist();clearEditor();alert('Published in this browser. Online publication requires connecting the site to hosting and a shared database.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tales-of-twin-brothers-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.drafts)||!Array.isArray(d.published))throw 0;data=d;persist();alert('Backup imported.')}catch(_){alert('That backup file is not valid.')}};r.readAsText(f)}
+renderLists();
+</script>
+</body></html>
