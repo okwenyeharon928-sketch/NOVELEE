@@ -80,4 +80,23 @@ function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'app
 function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.drafts)||!Array.isArray(d.published))throw 0;data=d;persist();alert('Backup imported.')}catch(_){alert('That backup file is not valid.')}};r.readAsText(f)}
 renderLists();
 </script>
+ 
+<script type="module">
+  import { createClient } from
+    'https://esm.sh/@supabase/supabase-js@2';
+
+  const SUPABASE_URL =
+    'https://xcwgvpvfezonsqhuerjx.supabase.co';
+
+  const SUPABASE_KEY =
+    'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+
+  window.noveleeSupabase = createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  console.log('Novelee database connection initialized!');
+</script>
+
 </body></html>
