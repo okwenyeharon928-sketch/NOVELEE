@@ -229,4 +229,88 @@ supabase.auth.onAuthStateChange(() => {
 updateAuthState();
 </script>
 
+<script type="module">
+const supabase = window.noveleeSupabase;
+
+const form = document.getElementById('applicationForm');
+const panel = document.getElementById('writerApplication');
+const statusBox = document.getElementById('applicationStatus');
+
+async function checkWriterApplication() {
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    panel.classList.add('hidden');
+    return;
+  }
+
+  panel.classList.remove('hidden');
+
+  const { data, error } = await supabase
+    .from('writer_access')
+    .select('status, application_message')
+    .eq('user_id', session.user.id)
+    .maybeSingle();
+
+  if (error) {
+    statusBox.textContent = 'Could not check application: ' + error.message;
+    return;
+  }
+
+  if (!data) {
+    form.classList.remove('hidden');
+    statusBox.textContent = 'You have not applied yet.';
+    return;
+  }
+
+  form.classList.add('hidden');
+
+  if (data.status === 'pending') {
+    statusBox.textContent = 'Your writer application is awaiting review.';
+  } else if (data.status === 'approved') {
+    statusBox.textContent = 'Congratulations! Your writer application is approved.';
+  } else {
+    statusBox.textContent = 'Your application was not approved. Please contact Novelee administration.';
+  }
+}
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const { data: { session } } = await supabase.auth.getSession();
+
+  if (!session) {
+    statusBox.textContent = 'Please sign in first.';
+    return;
+  }
+
+  const applicationMessage =
+    document.getElementById('applicationMessage').value.trim();
+
+  statusBox.textContent = 'Submitting your application...';
+
+  const { error } = await supabase
+    .from('writer_access')
+    .insert({
+      user_id: session.user.id,
+      status: 'pending',
+      application_message: applicationMessage
+    });
+
+  if (error) {
+    statusBox.textContent = 'Application error: ' + error.message;
+    return;
+  }
+
+  statusBox.textContent = 'Application submitted! Awaiting administrator review.';
+  form.classList.add('hidden');
+});
+
+supabase.auth.onAuthStateChange(() => {
+  checkWriterApplication();
+});
+
+checkWriterApplication();
+</script>
+
 </body></html>
