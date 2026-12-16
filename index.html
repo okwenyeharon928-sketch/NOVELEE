@@ -76,6 +76,25 @@ footer{text-align:center;padding:28px;color:#8d8173;border-top:1px solid var(--l
 
     <p id="authMessage" class="notice">Your account information will be handled by Supabase.</p>
     <div id="authState"></div>
+   
+<div id="writerApplication" class="panel hidden">
+  <h3>Become a Novelee Writer</h3>
+  <p>Apply for permission to publish your stories on Novelee.</p>
+
+  <form id="applicationForm">
+    <label>WHY DO YOU WANT TO BECOME A WRITER?</label>
+    <textarea id="applicationMessage"
+      placeholder="Tell us about your writing interests..."
+      required></textarea>
+
+    <button class="primary" type="submit">
+      Submit Application
+    </button>
+  </form>
+
+  <p id="applicationStatus"></p>
+</div>
+
     <button id="logoutButton" class="secondary hidden" type="button">Sign out</button>
   </div>
 
