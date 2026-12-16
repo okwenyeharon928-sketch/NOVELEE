@@ -135,5 +135,79 @@ renderLists();
 
   console.log('Novelee database connection initialized!');
 </script>
+ <script type="module">
+const supabase = window.noveleeSupabase;
+
+const message = document.getElementById('authMessage');
+const state = document.getElementById('authState');
+const logout = document.getElementById('logoutButton');
+
+document.getElementById('signupForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById('signupName').value.trim();
+  const email = document.getElementById('signupEmail').value.trim();
+  const password = document.getElementById('signupPassword').value;
+
+  message.textContent = 'Creating your account...';
+
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { display_name: name }
+    }
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  message.textContent = data.session
+    ? 'Account created successfully!'
+    : 'Account created. Check your email to confirm registration.';
+});
+
+document.getElementById('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+
+  message.textContent = 'Signing in...';
+
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  message.textContent = error
+    ? error.message
+    : 'You are signed in successfully!';
+});
+
+logout.addEventListener('click', async () => {
+  const { error } = await supabase.auth.signOut();
+  message.textContent = error ? error.message : 'You have signed out.';
+});
+
+async function updateAuthState() {
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+
+  state.textContent = user
+    ? 'Signed in as: ' + user.email
+    : 'You are not signed in.';
+
+  logout.classList.toggle('hidden', !user);
+}
+
+supabase.auth.onAuthStateChange(() => {
+  updateAuthState();
+});
+
+updateAuthState();
+</script>
 
 </body></html>
